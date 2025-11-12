@@ -1,0 +1,14 @@
+#F-measure & E-measure
+with open("pract4.txt") as f:
+    lines = f.readlines()
+
+precision = float(lines[0].split(":")[1])
+recall = float(lines[1].split(":")[1])
+
+f_measure = (2 * precision * recall) / (precision + recall)
+e_measure = 1 - ((1 / ((1/precision) + (1/recall))))
+
+print(f"Precision = {precision}")
+print(f"Recall = {recall}")
+print(f"F-Measure = {f_measure:.2f}")
+print(f"E-Measure = {e_measure:.2f}")
